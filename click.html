@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>과제</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1 id="sword">설명</h1>
+    <h1 id="cost">가격</h1>
+    <h2 id="coin">돈: </h2>
+    <h3 id="chance">실패 확률: </h3>
+
+    <img id="img" src="나무검.png" style="width: 150px;
+    height: 150px;
+    object-fit: contain;">
+    <h4 id="output"></h4>
+    <button id="choice1" onclick="upgrade()">강화</button>
+    <button id="sell" onclick="sell()">팔기</button>
+</body>
+</html>
+
+<script>
+    let coin=100
+    let sword=1
+    update()
+
+    function update(){
+        document.getElementById("img").src=swordName()+".png"
+        document.getElementById("sword").innerText="검 이름: "+swordName()
+        document.getElementById("cost").innerText="강화 가격: "+cost(sword)
+        document.getElementById("coin").innerText="돈: "+coin
+        document.getElementById("chance").innerText="실패 확률: "+sword*sword
+    }
+    function cost(sword){
+        switch (sword){
+            case 1:
+                return 50
+            case 2:
+                return 200
+            case 3:
+                return 500
+            case 4:
+                return 800
+            case 5:
+                return 1200
+            case 6:
+                return 2000
+        }
+    }
+    function price(sword){
+        switch (sword){
+            case 1:
+                return 5
+            case 2:
+                return 200
+            case 3:
+                return 800
+            case 4:
+                return 1800
+            case 5:
+                return 3200
+            case 6:
+                return 6500
+        }
+    }
+    function chance(){
+        let chance= sword*sword
+        document.getElementById("output").innerText=""
+        if(Math.random()*100<chance){
+            document.getElementById("output").innerText="실패"
+            sword=1
+            
+        }
+    else{
+        return 0
+    }
+    }
+    function swordName(){
+        switch (sword){
+            default:
+                return "엔딩검"
+            case 1:
+                return "나무검"
+            case 2:
+                return "돌검"
+            case 3:
+                return "강철단검"
+            case 4:
+                return "무쇠대검"
+            case 5:
+                return "다이아몬드검"
+            case 6:
+                return "화염검"
+        }
+    }
+    function sell(){
+        if(swordName()=="엔딩검"){
+            return
+        }
+        coin+=price(sword)
+        sword=1
+        update()
+    }
+    function upgrade(){
+        if (cost(sword)<=coin){
+            coin-=cost(sword)
+            sword++
+            chance()
+        }
+        update()
+    }
+</script>
